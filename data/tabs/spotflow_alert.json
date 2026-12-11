@@ -1,10 +1,10 @@
 {
- "confirmed_label": "Leaning bearish",
- "confirmed_at": "2026-12-09T00:11:10.655231+00:00",
- "pending_label": "Bearish flow",
- "pending_runs": 1,
+ "confirmed_label": "Bearish flow",
+ "confirmed_at": "2026-12-11T00:15:01.512211+00:00",
+ "pending_label": null,
+ "pending_runs": 0,
  "last_alert": {
-  "Bearish flow": "2026-12-08T00:10:21.288077+00:00",
+  "Bearish flow": "2026-12-11T00:15:01.512211+00:00",
   "Leaning bullish": "2026-12-02T00:20:39.314763+00:00",
   "Leaning bearish": "2026-12-05T00:14:37.957696+00:00"
  },
@@ -88,6 +88,15 @@
    "score": -1.0,
    "btc": 47368.12,
    "action": "no-alert",
+   "mode": "paper"
+  },
+  {
+   "t": "2026-12-11T00:15:01.512211+00:00",
+   "from": "Leaning bearish",
+   "to": "Bearish flow",
+   "score": -1.5,
+   "btc": 46938.41,
+   "action": "alert",
    "mode": "paper"
   }
  ]
