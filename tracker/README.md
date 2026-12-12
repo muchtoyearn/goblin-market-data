@@ -27,6 +27,7 @@ Hundreds of small fills are merged into one message per trade, for example:
 
     python -m tracker.run --dry-run --minutes 10     # print alerts, send nothing
     python -m tracker.replay --hours 24              # alerts the last 24h of fills would have produced
+    python -m tracker.hourly                         # one summary of the last full clock hour, for a scheduled check
     python -m pytest tests/test_tracker_engine.py
 
 Hosting is `.github/workflows/trader-tracker.yml`. It needs at least one repository secret:
