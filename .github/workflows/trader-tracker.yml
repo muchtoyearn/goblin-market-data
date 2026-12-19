@@ -1,0 +1,52 @@
+name: trader-tracker
+# Watches one trader's Hyperliquid wallets over a websocket and sends summarised
+# trade alerts. Same relay pattern as market-snapshot: each run stays alive for
+# ~5h40m, the hourly cron plus a self-dispatch keep the next run queued, and the
+# concurrency group prevents overlap. State is carried between runs in the cache
+# so a hand-over neither repeats nor drops alerts.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: trader-tracker
+  cancel-in-progress: false
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "websockets>=13"
+      - uses: actions/cache/restore@v4
+        with:
+          path: .tracker-state
+          key: tracker-state-${{ github.run_id }}
+          restore-keys: tracker-state-
+      - name: Watch
+        env:
+          TRACKER_SLACK_WEBHOOK: ${{ secrets.SLACK_TRACKER_WEBHOOK }}
+          TRACKER_DISCORD_WEBHOOK: ${{ secrets.DISCORD_TRACKER_WEBHOOK }}
+          TRACKER_SMTP_HOST: ${{ secrets.TRACKER_SMTP_HOST }}
+          TRACKER_SMTP_USER: ${{ secrets.TRACKER_SMTP_USER }}
+          TRACKER_SMTP_PASS: ${{ secrets.TRACKER_SMTP_PASS }}
+          TRACKER_EMAIL_TO: ${{ secrets.TRACKER_EMAIL_TO }}
+        run: |
+          mkdir -p .tracker-state
+          timeout $(( 345*60 )) python -m tracker.run --state .tracker-state/state.json --minutes 340 || echo "tracker exited early"
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .tracker-state
+          key: tracker-state-${{ github.run_id }}
+      - name: Queue next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run trader-tracker.yml -R "$GITHUB_REPOSITORY" || true

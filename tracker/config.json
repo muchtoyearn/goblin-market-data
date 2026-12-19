@@ -1,0 +1,28 @@
+{
+  "entity": "mk4",
+  "handle": "@mk4_lul",
+  "master": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
+  "wallets": {
+    "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66": "main",
+    "0xef70339934261ca3524bddfa7d02e0a69107a84c": "sub lit/aster",
+    "0xb7ccdb75f39d2b74b0c3588c43d909e136512da6": "sub eth/l2s",
+    "0x8b0be882a693ad3849f9bfde6951ec36489f30be": "sub hype/sht",
+    "0x2a246fca547f9a845e67a51c9221d888576eb81c": "sub zro/sol"
+  },
+  "auto_discover_subaccounts": true,
+  "include_spot": false,
+  "thresholds": {
+    "first_usd": 150000,
+    "first_new_usd": 50000,
+    "big_usd": 1000000,
+    "step_usd": 500000,
+    "debounce_s": 60,
+    "update_min_s": 600,
+    "idle_close_s": 1200,
+    "ladder_min_usd": 250000,
+    "ladder_stable_s": 60,
+    "ladder_min_s": 900,
+    "dust_usd": 5000
+  },
+  "daily_checkin_utc_hour": 13
+}
