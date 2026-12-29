@@ -1,8 +1,8 @@
 {
  "confirmed_label": "Bullish flow",
  "confirmed_at": "2026-12-25T00:16:28.981535+00:00",
- "pending_label": null,
- "pending_runs": 0,
+ "pending_label": "Leaning bullish",
+ "pending_runs": 1,
  "last_alert": {
   "Bearish flow": "2026-12-11T00:15:01.512211+00:00",
   "Leaning bullish": "2026-12-02T00:20:39.314763+00:00",
